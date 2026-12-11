@@ -3,7 +3,7 @@ name: terrads
 description: "Create ad creatives for a brand's products with Terrads — list brands, products, angles, audiences and models, create an image or video run, answer its questions, approve its copy, plan or stills and collect the finished images and videos — and check, answer, cancel or finish runs made earlier. Use when the user asks to make, check or fetch Terrads ads or runs."
 license: MIT
 metadata:
-  last-updated: "2026-11-26"
+  last-updated: "2026-12-11"
 ---
 
 # Terrads
@@ -14,6 +14,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 
 - A run spends the team's credits. `creditCost` in the `create_run` reply is what was charged.
 - Before `create_run`, get the exact price and agree it with the user, unless they told you not to ask. Send the brief you are about to create (`brandId` and `config`) to `quote_run`: it is free, creates nothing, and its `quote.creditCost` is what `create_run` would charge now. Pass that number as `maxCredits`. Never work a price out from `list_models`: its `creditCost` is one render, and a run costs more than its renders.
+- When `quote.free` is true, `create_run` charges nothing for that brief. Still pass `quote.creditCost` as `maxCredits`, and tell the user it costs nothing.
 - If the price is above `maxCredits`, the call answers `quote_changed` with `details.creditCost`, the exact price; nothing is charged and no run exists. Tell the user the price and ask. If they agree, call `create_run` again with `maxCredits` set to that price and a fresh `idempotencyKey`.
 - Without `maxCredits` the run is created at the current price, whatever it is. Only omit it when the user said so.
 - A video run is the exception: creating one is free (`creditCost` 0, and a number in `maxCredits` is refused). It is charged when you approve its plan with `approve_run_plan`, whose `maxCredits` is required — read the price from `get_run` first and agree it with the user. Re-rolling a still with `reroll_run_still` costs that still's own price.
@@ -22,7 +23,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 
 ## Setup
 
-- Terrads API access is included with every paid Terrads plan. The Claude Code plugin signs in with the user's Terrads account in the browser; every other client uses a key, created in Settings → Integrations → API keys at terrads.com and shown once.
+- A Terrads API key needs a paid Terrads plan; it is created in Settings → Integrations → API keys at terrads.com and shown once. The Claude Code plugin needs no key: it signs in with the user's Terrads account in the browser. With it, the user can connect and set up their brand without a plan; making ads uses credits from a plan, and a tool that needs one says so. Every other client uses a key.
 - If no `terrads` MCP server is connected in this session, tell the user how to connect one and stop:
   - In Claude Code, the plugin is the recommended path: `/plugin marketplace add terrads-hq/plugin`, then `/plugin install terrads@terrads`. After enabling it, the user runs `/mcp`, picks `terrads` and signs in to Terrads in the browser.
   - If the plugin is installed but the `terrads` server needs authentication, ask the user to run `/mcp`, pick `terrads` and sign in. You cannot do it for them.
@@ -53,6 +54,14 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `list_run_stills` | A video run's stills, the pictures its AI clips are made from, with their state and re-roll price. The URLs expire. |
 | `reroll_run_still` | Makes one still again, at its own price. |
 | `approve_run_stills` | Approves a video run's stills; its AI clips are made next. Free. |
+| `get_account` | The signed-in account: whether a brand is set up, its credits, and what to do next. |
+| `list_sample_ads` | Finished example ads of four fictional sample brands. Costs nothing. |
+| `scan_website` | Reads a website and drafts a brand kit from it: name, colours, fonts, voice and the products it finds. Nothing is saved until the brand is created. |
+| `create_brand` | Saves a reviewed scan draft as the account's brand, with one of the products it found. Only after the person agrees. |
+| `get_brand` | The account's brand kit, or a scan's draft by its id. |
+| `update_brand` | Changes a brand's or a draft's name, description, colours, fonts or voice. |
+| `add_product` | Adds a product to the brand from a product-page link, an image link, or a photo the person attached. |
+| `update_product` | Renames a product, changes its description, or removes it so it is no longer offered for new ads. Removing cannot be undone. |
 
 ## The workflow
 
@@ -80,11 +89,11 @@ A tool that cannot do what was asked returns an error result carrying the same e
 - `quote_changed` — the price is above `maxCredits`; `details.creditCost` is the price and nothing was charged. Ask the user before calling again.
 - `rate_limited` — too many calls; wait, then retry with backoff.
 - `upgrade_required` — the plan does not include API access.
-- `no_subscription` — the team has no active plan.
+- `no_subscription` — the team has no active plan. With the plugin's sign-in, when `details.reason` is `"free_ad_shape"`, the brief can still go ahead once it is changed: `details.change` lists what to change. Agree the change with the user, quote the changed brief again and create the run; do not stop.
 - `past_due` — the last payment failed; the connection resumes once the card is updated in the app.
 - `duplicate_run` — see the section above.
 
-Errors about the request itself — a revoked key, an expired or removed sign-in, a plan without access, a spent rate-limit budget — come back on the HTTP response before any tool runs. With the plugin, an expired or removed sign-in means the user runs `/mcp`, picks `terrads` and signs in again; there is no key to check. The full list of codes is the reference page at https://terrads.com/docs/errors.
+Errors about the request itself — a revoked key, an expired or removed sign-in, a key whose team has no plan with API access, a spent rate-limit budget — come back on the HTTP response before any tool runs. With the plugin's sign-in, a plan error comes back from the tool that needs the plan instead, as `no_subscription`, `past_due` or `upgrade_required`; tell the user what it says and stop that step, unless it is the brief change described above. With the plugin, an expired or removed sign-in means the user runs `/mcp`, picks `terrads` and signs in again; there is no key to check. The full list of codes is the reference page at https://terrads.com/docs/errors.
 
 ## Updating
 
