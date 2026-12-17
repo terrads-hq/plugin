@@ -3,7 +3,7 @@ name: terrads
 description: "Create ad creatives for a brand's products with Terrads — list brands, products, angles, audiences and models, create an image or video run, answer its questions, approve its copy, plan or stills and collect the finished images and videos — and check, answer, cancel or finish runs made earlier. Use when the user asks to make, check or fetch Terrads ads or runs."
 license: MIT
 metadata:
-  last-updated: "2026-12-11"
+  last-updated: "2026-12-17"
 ---
 
 # Terrads
@@ -56,12 +56,28 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `approve_run_stills` | Approves a video run's stills; its AI clips are made next. Free. |
 | `get_account` | The signed-in account: whether a brand is set up, its credits, and what to do next. |
 | `list_sample_ads` | Finished example ads of four fictional sample brands. Costs nothing. |
-| `scan_website` | Reads a website and drafts a brand kit from it: name, colours, fonts, voice and the products it finds. Nothing is saved until the brand is created. |
-| `create_brand` | Saves a reviewed scan draft as the account's brand, with one of the products it found. Only after the person agrees. |
-| `get_brand` | The account's brand kit, or a scan's draft by its id. |
-| `update_brand` | Changes a brand's or a draft's name, description, colours, fonts or voice. |
+| `scan_website` | Reads a website and drafts a brand kit from it: name, colours, fonts, voice and the products it finds. Nothing is saved until the brand is created. Without a plan an account keeps one brand; with a plan it can draft another, up to the plan's brand limit. |
+| `create_brand` | Saves a reviewed scan draft as a brand of the account, with one of the products it found. Only after the person agrees. |
+| `get_brand` | A brand's kit, with the preferences Terrads learned from the user's reactions (memory lines), or a scan's draft by its id. With several brands, pass the `brandId`. |
+| `update_brand` | Changes a brand's or a draft's name, description, colours, fonts or voice; sets a brand's logo from a link or an attachment; archives a brand (`archive: true`) or brings it back (`restore: true`); keeps, takes back or drops a memory line. One kind of change a call. Ask before archiving or changing a memory line. |
 | `add_product` | Adds a product to the brand from a product-page link, an image link, or a photo the person attached. |
-| `update_product` | Renames a product, changes its description, or removes it so it is no longer offered for new ads. Removing cannot be undone. |
+| `update_product` | Renames a product, changes its description, or removes it so it is no longer offered for new ads; removing cannot be undone. Adds a photo from a link or an attachment, removes one, or picks the main one, one photo change a call, by the photo numbers `show_products` lists. Ask before removing. |
+| `show_products` | The team's products, for when the user asks to see them: the same list as `list_products`. |
+| `show_brand` | The team's brand kit, for when the user asks to see it: a saved brand, or a scan's draft by its id. |
+| `prepare_ad` | Gets an image ad ready from what the user asked for: the product and where the ad will run. Answers the brief and its exact price, charges nothing and creates nothing; `create_run` with that brief and price makes the ad. |
+| `save_angle` | Saves a marketing angle for a brand, or changes, favourites or archives one (ids from `list_angles`). Without a plan an account keeps three of its own per brand. Ask before archiving. |
+| `save_audience` | Saves an audience for a brand (a name, gender, ages and interests), or changes, favourites or archives one (ids from `list_audiences`). Without a plan an account keeps three per brand. Ask before archiving. |
+| `get_ad` | One finished ad (ids from `get_run_results`): whether it is a favourite, what the user said they don't like about it, its versions and which one is current. |
+| `update_ad` | Favourites an ad, records what the user doesn't like about it, picks which version is current, shows or hides the brand's logo on it, or removes it from the library. One change a call. Ask before removing. |
+| `quote_ad_edit` | The exact price of an edit of a finished image ad: a change in words, a bigger picture, the background removed or replaced, the picture extended to another size, a fresh take, more sizes, a translation, or variations. Charges nothing; answers the request and the `maxCredits` to pass on. |
+| `edit_ad` | Makes the edit `quote_ad_edit` priced, with its request, its `maxCredits` and an `idempotencyKey`. Spends credits; an edit that fails is refunded. Tell the user the price and ask before calling it. |
+| `get_ad_specs` | A platform's published specs for one ad placement, or every placement on it: size, ratio, file types and length, with the page link. Uses no credits. |
+| `get_safe_zones` | The area a platform's buttons and captions cover on a vertical or square ad, in percent and pixels, with a template link. Uses no credits. |
+| `check_ad_size` | Whether a file of a given width, height and type (and bytes and seconds, if known) fits each Facebook, Instagram, TikTok and YouTube placement, and why not. Uses no credits. |
+| `check_ad_text` | Counts primary text, headline and description against each placement's length. Uses no credits. |
+| `check_ad_policy` | The phrases in ad text that Meta's advertising policies name, with the policy page and what to change. Uses no credits. |
+| `check_ad_delivery` | Walks why a Meta ad isn't spending, from its Ads Manager status: call with no answers, then with the option ids chosen so far, until it returns the cause and the fix. Uses no credits. |
+| `check_learning_phase` | Results a week from a daily budget and a cost per result, against Meta's about 50 a week to leave learning. Uses no credits. |
 
 ## The workflow
 
@@ -80,6 +96,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 
 - `idempotencyKey` names this run. If a `create_run` call fails, times out, or you never see a reply, retry with the same key and the same arguments: a run may already exist and be charged, and the same key replays it (`replayed: true`) instead of charging again. Use a new key only for a genuinely new run, or after `quote_changed`, `too_many_active_runs`, `idempotency_key_spent`, `idempotency_key_reused` or `create_failed`.
 - On `duplicate_run`, a run with the same brief was created recently and `details.existingRunId` names it. Do not retry on your own: tell the user, and only if they want a second run call again with `allowDuplicate: true`. Never set `allowDuplicate` pre-emptively.
+- `edit_ad` works the same way: the same `idempotencyKey` with the same request makes nothing new and charges nothing. Its `duplicate_run` names the earlier edit in `details.existingVersionId`; ask the user before calling again with `allowDuplicate: true`.
 
 ## Errors
 
