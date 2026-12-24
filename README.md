@@ -1,6 +1,6 @@
 # Terrads for your coding agent
 
-Make ad creatives for your brand's products from your coding agent, such as Claude Code or Cursor, or any MCP client. This repository is a Claude Code plugin and an Agent Skill for the Terrads MCP server: the plugin signs in at `https://mcp.terrads.com/mcp`, and clients that send an API key connect to `https://terrads.com/api/mcp`.
+Make ad creatives for your brand's products from your coding agent, such as Claude Code or Cursor, or any MCP client. This repository is a plugin (Claude Code and Cursor) and an Agent Skill for the Terrads MCP server: the plugin signs in at `https://mcp.terrads.com/mcp`, and clients that send an API key connect to `https://terrads.com/api/mcp`.
 
 The plugin signs in with your Terrads account in the browser, and connects without a plan: you can set up your brand from your agent, and making ads uses credits from a plan. Other agents use an API key, included with every paid Terrads plan, from **Settings → Integrations → API keys** at terrads.com (shown once, when created).
 
@@ -22,6 +22,8 @@ claude plugin install terrads@terrads
 
 Enable the plugin when asked. Then run `/mcp`, pick `terrads` and choose to sign in: your browser opens Terrads, you sign in, pick the team and select **Allow**. The plugin connects the `terrads` MCP server and installs the `terrads` skill.
 
+**Cursor plugin** (no API key needed). Copy this repository into a folder named `terrads` under `.cursor/plugins/local` in your home folder and restart Cursor. Then open the `terrads` server in Cursor's settings and choose to sign in: your browser opens Terrads, you pick the team and select **Allow**.
+
 **Skill only**, for agents that manage their own MCP connections:
 
 ```text
@@ -32,7 +34,7 @@ Then connect the MCP server in your client with an API key, following https://te
 
 ## What it does to your account
 
-- Creating a run spends your team's credits. The skill estimates the price from the model list, agrees a ceiling with you and passes it as `maxCredits`; above the ceiling nothing is charged and the agent asks again with the exact price.
+- Making ads spends your team's credits. For an image run, the skill asks `quote_run` for the exact price, agrees it with you and passes it as `maxCredits`. A video run is free to create and is charged when you approve its plan, at a price you agree first. If the price has gone above what you agreed, nothing is charged and the agent asks again.
 - Results land in your team's library at terrads.com, next to the runs made in the app.
 - A connection acts for the whole team you picked. Anything the agent creates, cancels or approves is visible to your team, and disconnecting it in **Settings → Integrations** (or revoking the key) stops it at once.
 

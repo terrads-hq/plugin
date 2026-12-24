@@ -1,0 +1,14 @@
+{
+  "name": "terrads",
+  "version": "1.7.0",
+  "description": "Make ad creatives for your brand's products from your coding agent: browse brands, products, angles, audiences and models, create image and video runs, answer their questions, approve their copy, plans and stills, and collect the finished images and videos.",
+  "author": {
+    "name": "Terrads"
+  },
+  "homepage": "https://terrads.com/docs/mcp",
+  "repository": "https://github.com/terrads-hq/plugin",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

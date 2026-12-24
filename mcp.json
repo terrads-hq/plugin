@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "terrads": {
+      "url": "https://mcp.terrads.com/mcp",
+      "auth": {
+        "CLIENT_ID": "https://cursor.com/oauth/mcp-client.json"
+      }
+    }
+  }
+}

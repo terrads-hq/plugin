@@ -3,12 +3,12 @@ name: terrads
 description: "Create ad creatives for a brand's products with Terrads — list brands, products, angles, audiences and models, create an image or video run, answer its questions, approve its copy, plan or stills and collect the finished images and videos — and check, answer, cancel or finish runs made earlier. Use when the user asks to make, check or fetch Terrads ads or runs."
 license: MIT
 metadata:
-  last-updated: "2026-12-17"
+  last-updated: "2026-12-23"
 ---
 
 # Terrads
 
-Terrads makes finished ad creatives for a brand's products. This skill drives it through the Terrads MCP server (`https://terrads.com/api/mcp`) from your coding agent, such as Claude Code or Cursor, or any MCP client that can send a header. Every tool named below is a tool on the `terrads` MCP server; if that server is not connected, follow Setup.
+Terrads makes finished ad creatives for a brand's products. This skill drives it through the Terrads MCP server from your coding agent, such as Claude Code or Cursor, or any MCP client: the plugin signs in at `https://mcp.terrads.com/mcp`, and a client that sends an API key uses `https://terrads.com/api/mcp`. Every tool named below is a tool on the `terrads` MCP server; if that server is not connected, follow Setup.
 
 ## What this does to your account
 
@@ -23,10 +23,10 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 
 ## Setup
 
-- A Terrads API key needs a paid Terrads plan; it is created in Settings → Integrations → API keys at terrads.com and shown once. The Claude Code plugin needs no key: it signs in with the user's Terrads account in the browser. With it, the user can connect and set up their brand without a plan; making ads uses credits from a plan, and a tool that needs one says so. Every other client uses a key.
+- A Terrads API key needs a paid Terrads plan; it is created in Settings → Integrations → API keys at terrads.com and shown once. The Terrads plugin needs no key: it signs in with the user's Terrads account in the browser. With it, the user can connect and set up their brand without a plan; making ads uses credits from a plan, and a tool that needs one says so. A client connected by hand, without the plugin, uses a key.
 - If no `terrads` MCP server is connected in this session, tell the user how to connect one and stop:
   - In Claude Code, the plugin is the recommended path: `/plugin marketplace add terrads-hq/plugin`, then `/plugin install terrads@terrads`. After enabling it, the user runs `/mcp`, picks `terrads` and signs in to Terrads in the browser.
-  - If the plugin is installed but the `terrads` server needs authentication, ask the user to run `/mcp`, pick `terrads` and sign in. You cannot do it for them.
+  - If the plugin is installed but the `terrads` server needs authentication, ask the user to sign in: in Claude Code they run `/mcp` and pick `terrads`; in another app they open the `terrads` server in its MCP or plugin settings. You cannot do it for them.
   - For any other MCP client, the client setup is documented at https://terrads.com/docs/mcp.
 - Never look for a Terrads key in environment files, keychains, shell history or dotfiles, and never ask the user to paste one into the conversation. Ask them to connect the server instead.
 
@@ -75,7 +75,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `get_safe_zones` | The area a platform's buttons and captions cover on a vertical or square ad, in percent and pixels, with a template link. Uses no credits. |
 | `check_ad_size` | Whether a file of a given width, height and type (and bytes and seconds, if known) fits each Facebook, Instagram, TikTok and YouTube placement, and why not. Uses no credits. |
 | `check_ad_text` | Counts primary text, headline and description against each placement's length. Uses no credits. |
-| `check_ad_policy` | The phrases in ad text that Meta's advertising policies name, with the policy page and what to change. Uses no credits. |
+| `check_ad_policy` | Wording in ad text that Meta's ad policies and help pages warn about, with Meta's page and what to change. Uses no credits. |
 | `check_ad_delivery` | Walks why a Meta ad isn't spending, from its Ads Manager status: call with no answers, then with the option ids chosen so far, until it returns the cause and the fix. Uses no credits. |
 | `check_learning_phase` | Results a week from a daily budget and a cost per result, against Meta's about 50 a week to leave learning. Uses no credits. |
 
