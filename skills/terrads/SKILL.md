@@ -69,6 +69,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `prepare_ad` | Gets an image ad ready from what the user asked for: the product and where the ad will run. Answers the brief and its exact price, charges nothing and creates nothing; `create_run` with that brief and price makes the ad. |
 | `start_first_ad` | Goes from the user's website to an image ad ready to approve in one call: reads the site, saves the brand and one product, and answers the brief and its exact price as `prepare_ad` does. Charges nothing and makes no ad. Confirm the website with the user first. If it says something is not ready yet, call it again with the same arguments. |
 | `read_ad_link` | Keeps an ad the user likes as a private style reference, from its link (a TikTok video, an Instagram post or reel, or an ad in Meta's Ad Library), for "make one like this". Pass the `reference` it answers to `prepare_ad`. Needs credits or a plan. It never shows the ad: don't describe or copy its words. |
+| `compare_ad_to_page` | Reads the page an ad opens and says whether it keeps what the ad said, with the words it found on each side. Pass the page's address, the ad's text and the words in its picture; ask for what is missing. Uses no credits; an account without credits or a plan gets three in all. It reads the page's text only, so what it did not find may still be there: say so. |
 | `save_angle` | Saves a marketing angle for a brand, or changes, favourites or archives one (ids from `list_angles`). Without credits or a plan an account keeps three of its own per brand. Ask before archiving. |
 | `save_audience` | Saves an audience for a brand (a name, gender, ages and interests), or changes, favourites or archives one (ids from `list_audiences`). Without credits or a plan an account keeps three per brand. Ask before archiving. |
 | `get_ad` | One finished ad (ids from `get_run_results`): whether it is a favourite, whether the user said it worked, what the user said they don't like about it, its versions and which one is current. |
@@ -86,6 +87,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `check_ad_policy` | Wording in ad text that Meta's ad policies and help pages warn about, with Meta's page and what to change. Uses no credits. |
 | `check_ad_delivery` | Walks why a Meta ad isn't spending, from its Ads Manager status: call with no answers, then with the option ids chosen so far, until it returns the cause and the fix. Uses no credits. |
 | `check_learning_phase` | Results a week from a daily budget and a cost per result, against Meta's about 50 a week to leave learning. Uses no credits. |
+| `check_ad_results` | Where an ad loses people, from its Ads Manager numbers, for "why isn't this selling?": the ad, the click, the page or the checkout, and what to do first. Read the numbers off a screenshot or ask for them. If it says it is too early, say that. Uses no credits. |
 
 ## The first ad
 
