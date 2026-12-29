@@ -48,6 +48,8 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `cancel_run` | Cancels a run that has not finished yet. Work not yet started is refunded; renders already in progress are not. Cannot be undone. |
 | `get_run_results` | The finished creatives as image URLs (a video's MP4 and its poster) with their format and size. The URLs expire. Signed in through the plugin, a finished run also answers up to four of its ads as small pictures. |
 | `get_video_options` | What a video brief can name: voices, music, captions, lengths, sizes, styles, what each AI motion choice makes, and an audio ad's lengths and sizes. |
+| `list_hooks` | Opening lines for an ad, sorted by what they do, with blanks to fill in. A filled one is an image brief's `openingLine`. |
+| `list_templates` | Finished image and video ads to remake with the person's product, each with the part of the brief that makes it. |
 | `approve_run_plan` | Approves a video run's plans — the charge of a video run — with the AI motion per variation and a credit ceiling. |
 | `update_run_plan` | Changes the words of a video plan's scenes (on screen and voice) before approval. Free. |
 | `retry_run_plan` | Plans again a video variation that could not be planned. Free, five times a run; then `plan_retry_limit`: create a new run with a changed brief. |
@@ -68,8 +70,9 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `read_ad_link` | Keeps an ad the user likes as a private style reference, from its link (a TikTok video, an Instagram post or reel, or an ad in Meta's Ad Library), for "make one like this". Pass the `reference` it answers to `prepare_ad`. Needs a plan. It never shows the ad: don't describe or copy its words. |
 | `save_angle` | Saves a marketing angle for a brand, or changes, favourites or archives one (ids from `list_angles`). Without a plan an account keeps three of its own per brand. Ask before archiving. |
 | `save_audience` | Saves an audience for a brand (a name, gender, ages and interests), or changes, favourites or archives one (ids from `list_audiences`). Without a plan an account keeps three per brand. Ask before archiving. |
-| `get_ad` | One finished ad (ids from `get_run_results`): whether it is a favourite, what the user said they don't like about it, its versions and which one is current. |
-| `update_ad` | Favourites an ad, records what the user doesn't like about it, picks which version is current, shows or hides the brand's logo on it, or removes it from the library. One change a call. Ask before removing. |
+| `get_ad` | One finished ad (ids from `get_run_results`): whether it is a favourite, whether the user said it worked, what the user said they don't like about it, its versions and which one is current. |
+| `update_ad` | Favourites an ad, records that it worked where it ran (`worked`, only on the user's word), records what the user doesn't like about it, picks which version is current, shows or hides the brand's logo on it, or removes it from the library. One change a call. Ask before removing. |
+| `make_more_like` | Gets a new image ad ready that follows one of the person's own finished image ads, for "this one worked, make more like it": the same product, layout and style, with new words. Pass what it answers to `prepare_ad`. Makes no ad and charges nothing. |
 | `quote_ad_edit` | The exact price of an edit of a finished image ad: a change in words, a bigger picture, the background removed or replaced, the picture extended to another size, a fresh take, more sizes, a translation, or variations. Charges nothing; answers the request and the `maxCredits` to pass on. |
 | `edit_ad` | Makes the edit `quote_ad_edit` priced, with its request, its `maxCredits` and an `idempotencyKey`. Spends credits; an edit that fails is refunded. Tell the user the price and ask before calling it. |
 | `quote_video_hooks` | Writes up to three new openings (hooks) for a finished video ad with a voice-over, with the price of each. Charges nothing. Needs a plan. Read them to the user and ask which to make; each call writes new ones. |
