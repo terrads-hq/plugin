@@ -2,7 +2,7 @@
 
 Make ad creatives for your brand's products from your coding agent, such as Claude Code or Cursor, or any MCP client. This repository is a plugin (Claude Code and Cursor) and an Agent Skill for the Terrads MCP server: the plugin signs in at `https://mcp.terrads.com/mcp`, and clients that send an API key connect to `https://terrads.com/api/mcp`.
 
-The plugin signs in with your Terrads account in the browser, and connects without a plan: you can set up your brand and make your first image ad, which is free. Ads after that use credits from a plan. Other agents use an API key, included with every paid Terrads plan, from **Settings → Integrations → API keys** at terrads.com (shown once, when created).
+The plugin signs in with your Terrads account in the browser, and connects without a plan: you can set up your brand and make your first image ad, which is free. Ads after that use credits, from a plan or a credit pack. Other agents use an API key, included with every Terrads plan and credit pack, from **Settings → Integrations → API keys** at terrads.com (shown once, when created).
 
 ## Install
 

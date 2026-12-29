@@ -2,14 +2,14 @@
   "name": "terrads",
   "owner": { "name": "Terrads", "url": "https://terrads.com" },
   "metadata": {
-    "description": "Make ad creatives for your brand's products from your coding agent. The plugin's sign-in connects without a plan; an API key is included with every paid Terrads plan."
+    "description": "Make ad creatives for your brand's products from your coding agent. The plugin's sign-in connects without a plan; an API key is included with every Terrads plan and credit pack."
   },
   "plugins": [
     {
       "name": "terrads",
       "source": "./",
       "description": "Make ad creatives for your brand's products from your coding agent: browse brands, products, angles, audiences and models, create image and video runs, answer their questions, approve their copy, plans and stills, and collect the finished images and videos.",
-      "version": "1.9.0",
+      "version": "1.10.0",
       "category": "productivity"
     }
   ]

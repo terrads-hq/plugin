@@ -3,7 +3,7 @@ name: terrads
 description: "Create ad creatives for a brand's products with Terrads — list brands, products, angles, audiences and models, create an image or video run, answer its questions, approve its copy, plan or stills and collect the finished images and videos — and check, answer, cancel or finish runs made earlier. Use when the user asks to make, check or fetch Terrads ads or runs."
 license: MIT
 metadata:
-  last-updated: "2026-12-28"
+  last-updated: "2026-12-29"
 ---
 
 # Terrads
@@ -23,7 +23,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 
 ## Setup
 
-- A Terrads API key needs a paid Terrads plan; it is created in Settings → Integrations → API keys at terrads.com and shown once. The Terrads plugin needs no key: it signs in with the user's Terrads account in the browser. With it, the user can connect, set up their brand and make one free image ad without a plan; other ads use credits from a plan, and a tool that needs one says so. A client connected by hand, without the plugin, uses a key.
+- A Terrads API key needs a Terrads plan or a credit pack; it is created in Settings → Integrations → API keys at terrads.com and shown once. The Terrads plugin needs no key: it signs in with the user's Terrads account in the browser. With it, the user can connect, set up their brand and make one free image ad without a plan; other ads use credits, from a plan or a credit pack, and a tool that needs them says so. A client connected by hand, without the plugin, uses a key.
 - If no `terrads` MCP server is connected in this session, tell the user how to connect one and stop:
   - In Claude Code, the plugin is the recommended path: `/plugin marketplace add terrads-hq/plugin`, then `/plugin install terrads@terrads`. After enabling it, the user runs `/mcp`, picks `terrads` and signs in to Terrads in the browser.
   - If the plugin is installed but the `terrads` server needs authentication, ask the user to sign in: in Claude Code they run `/mcp` and pick `terrads`; in another app they open the `terrads` server in its MCP or plugin settings. You cannot do it for them.
@@ -67,18 +67,20 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `show_products` | The team's products, for when the user asks to see them: the same list as `list_products`. |
 | `show_brand` | The team's brand kit, for when the user asks to see it: a saved brand, or a scan's draft by its id. |
 | `prepare_ad` | Gets an image ad ready from what the user asked for: the product and where the ad will run. Answers the brief and its exact price, charges nothing and creates nothing; `create_run` with that brief and price makes the ad. |
-| `read_ad_link` | Keeps an ad the user likes as a private style reference, from its link (a TikTok video, an Instagram post or reel, or an ad in Meta's Ad Library), for "make one like this". Pass the `reference` it answers to `prepare_ad`. Needs a plan. It never shows the ad: don't describe or copy its words. |
-| `save_angle` | Saves a marketing angle for a brand, or changes, favourites or archives one (ids from `list_angles`). Without a plan an account keeps three of its own per brand. Ask before archiving. |
-| `save_audience` | Saves an audience for a brand (a name, gender, ages and interests), or changes, favourites or archives one (ids from `list_audiences`). Without a plan an account keeps three per brand. Ask before archiving. |
+| `start_first_ad` | Goes from the user's website to an image ad ready to approve in one call: reads the site, saves the brand and one product, and answers the brief and its exact price as `prepare_ad` does. Charges nothing and makes no ad. Confirm the website with the user first. If it says something is not ready yet, call it again with the same arguments. |
+| `read_ad_link` | Keeps an ad the user likes as a private style reference, from its link (a TikTok video, an Instagram post or reel, or an ad in Meta's Ad Library), for "make one like this". Pass the `reference` it answers to `prepare_ad`. Needs credits or a plan. It never shows the ad: don't describe or copy its words. |
+| `save_angle` | Saves a marketing angle for a brand, or changes, favourites or archives one (ids from `list_angles`). Without credits or a plan an account keeps three of its own per brand. Ask before archiving. |
+| `save_audience` | Saves an audience for a brand (a name, gender, ages and interests), or changes, favourites or archives one (ids from `list_audiences`). Without credits or a plan an account keeps three per brand. Ask before archiving. |
 | `get_ad` | One finished ad (ids from `get_run_results`): whether it is a favourite, whether the user said it worked, what the user said they don't like about it, its versions and which one is current. |
 | `update_ad` | Favourites an ad, records that it worked where it ran (`worked`, only on the user's word), records what the user doesn't like about it, picks which version is current, shows or hides the brand's logo on it, or removes it from the library. One change a call. Ask before removing. |
 | `make_more_like` | Gets a new image ad ready that follows one of the person's own finished image ads, for "this one worked, make more like it": the same product, layout and style, with new words. Pass what it answers to `prepare_ad`. Makes no ad and charges nothing. |
 | `quote_ad_edit` | The exact price of an edit of a finished image ad: a change in words, a bigger picture, the background removed or replaced, the picture extended to another size, a fresh take, more sizes, a translation, or variations. Charges nothing; answers the request and the `maxCredits` to pass on. |
 | `edit_ad` | Makes the edit `quote_ad_edit` priced, with its request, its `maxCredits` and an `idempotencyKey`. Spends credits; an edit that fails is refunded. Tell the user the price and ask before calling it. |
-| `quote_video_hooks` | Writes up to three new openings (hooks) for a finished video ad with a voice-over, with the price of each. Charges nothing. Needs a plan. Read them to the user and ask which to make; each call writes new ones. |
+| `quote_video_hooks` | Writes up to three new openings (hooks) for a finished video ad with a voice-over, with the price of each. Charges nothing. Needs credits or a plan. Read them to the user and ask which to make; each call writes new ones. |
 | `make_video_hooks` | Makes the openings the user picked, each a new ad in the same run. Pass the quote's `adVersionId`, those hooks as given, `maxCredits` as their credits added up, and an `idempotencyKey`. Spends credits; one that fails is refunded. `get_run_results` shows them after a few minutes. |
 | `get_ad_specs` | A platform's published specs for one ad placement, or every placement on it: size, ratio, file types and length, with the page link. Uses no credits. |
 | `get_safe_zones` | The area a platform's buttons and captions cover on a vertical or square ad, in percent and pixels, with a template link. Uses no credits. |
+| `check_ad` | One ad in one go: its picture's or video's size, its text lengths and the wording Meta's ad policies warn about, with the worst problem first and what to change. Uses no credits. |
 | `check_ad_size` | Whether a file of a given width, height and type (and bytes and seconds, if known) fits each Facebook, Instagram, TikTok and YouTube placement, and why not. Uses no credits. |
 | `check_ad_text` | Counts primary text, headline and description against each placement's length. Uses no credits. |
 | `check_ad_policy` | Wording in ad text that Meta's ad policies and help pages warn about, with Meta's page and what to change. Uses no credits. |
@@ -90,9 +92,9 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 When the plugin's sign-in is new, or `get_account` says there is no brand yet:
 
 1. Call `get_account`; it names the next step.
-2. Ask for the person's website and call `scan_website`. Show them the draft and save it with `create_brand` after a yes.
-3. If the scan found no product (software usually has none), ask for a product page link or a photo and call `add_product`. For an app or a website, a screenshot of it works as the photo. If this client cannot attach a file, the person can add it at https://terrads.com/assets?new=product.
-4. Call `prepare_ad`, show the brief, and call `create_run` with it after a yes.
+2. Ask for the person's website. In a coding project, offer that project's own site. Once they confirm it, call `start_first_ad` with it: it reads the site, saves the brand and a product, and answers the brief with its price. If they want to check the brand before it is saved, use `scan_website` and `create_brand` instead.
+3. If no product was found (software usually has none), ask for a product page link or a photo and call `add_product`. For an app or a website, a screenshot of it works as the photo. If this client cannot attach a file, the person can add it at https://terrads.com/assets?new=product.
+4. Show the brief `start_first_ad` answered (`prepare_ad` answers one for a product added since), and call `create_run` with it after a yes.
 
 ## The workflow
 
@@ -122,11 +124,11 @@ A tool that cannot do what was asked returns an error result carrying the same e
 - `quote_changed` — the price is above `maxCredits`; `details.creditCost` is the price and nothing was charged. Ask the user before calling again.
 - `rate_limited` — too many calls; wait, then retry with backoff.
 - `upgrade_required` — the plan does not include API access.
-- `no_subscription` — the team has no active plan. With the plugin's sign-in, when `details.reason` is `"free_ad_shape"`, the brief can still go ahead once it is changed: `details.change` lists what to change. Agree the change with the user, quote the changed brief again and create the run; do not stop.
+- `no_subscription` — the team has no active plan and no bought credits. With the plugin's sign-in, when `details.reason` is `"free_ad_shape"`, the brief can still go ahead once it is changed: `details.change` lists what to change. Agree the change with the user, quote the changed brief again and create the run; do not stop.
 - `past_due` — the last payment failed; the connection resumes once the card is updated in the app.
 - `duplicate_run` — see the section above.
 
-Errors about the request itself — a revoked key, an expired or removed sign-in, a key whose team has no plan with API access, a spent rate-limit budget — come back on the HTTP response before any tool runs. With the plugin's sign-in, a plan error comes back from the tool that needs the plan instead, as `no_subscription`, `past_due` or `upgrade_required`; tell the user what it says and stop that step, unless it is the brief change described above. With the plugin, an expired or removed sign-in means the user runs `/mcp`, picks `terrads` and signs in again; there is no key to check. The full list of codes is the reference page at https://terrads.com/docs/errors.
+Errors about the request itself — a revoked key, an expired or removed sign-in, a key whose team has no API access (no plan and no bought credits), a spent rate-limit budget — come back on the HTTP response before any tool runs. With the plugin's sign-in, a plan error comes back from the tool that needs credits or a plan instead, as `no_subscription`, `past_due` or `upgrade_required`; tell the user what it says and stop that step, unless it is the brief change described above. With the plugin, an expired or removed sign-in means the user runs `/mcp`, picks `terrads` and signs in again; there is no key to check. The full list of codes is the reference page at https://terrads.com/docs/errors.
 
 ## Updating
 
