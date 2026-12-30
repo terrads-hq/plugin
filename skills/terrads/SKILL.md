@@ -88,6 +88,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `check_ad_delivery` | Walks why a Meta ad isn't spending, from its Ads Manager status: call with no answers, then with the option ids chosen so far, until it returns the cause and the fix. Uses no credits. |
 | `check_learning_phase` | Results a week from a daily budget and a cost per result, against Meta's about 50 a week to leave learning. Uses no credits. |
 | `check_ad_results` | Where an ad loses people, from its Ads Manager numbers, for "why isn't this selling?": the ad, the click, the page or the checkout, and what to do first. Read the numbers off a screenshot or ask for them. If it says it is too early, say that. Uses no credits. |
+| `check_all_ads` | Which ads to stop, keep or leave alone, for "which ads should I turn off?". Read the ads from the person's Ads Manager export or a screenshot, up to 40 a call, whole ad sets together, with everything each has spent. Ask for the most they can pay for one result; never guess it. "Change nothing" is a normal answer. Uses no credits. |
 
 ## The first ad
 
