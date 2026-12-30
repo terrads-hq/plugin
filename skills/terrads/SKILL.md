@@ -3,7 +3,7 @@ name: terrads
 description: "Create ad creatives for a brand's products with Terrads — list brands, products, angles, audiences and models, create an image or video run, answer its questions, approve its copy, plan or stills and collect the finished images and videos — and check, answer, cancel or finish runs made earlier. Use when the user asks to make, check or fetch Terrads ads or runs."
 license: MIT
 metadata:
-  last-updated: "2026-12-29"
+  last-updated: "2026-12-30"
 ---
 
 # Terrads
@@ -70,6 +70,7 @@ Terrads makes finished ad creatives for a brand's products. This skill drives it
 | `start_first_ad` | Goes from the user's website to an image ad ready to approve in one call: reads the site, saves the brand and one product, and answers the brief and its exact price as `prepare_ad` does. Charges nothing and makes no ad. Confirm the website with the user first. If it says something is not ready yet, call it again with the same arguments. |
 | `read_ad_link` | Keeps an ad the user likes as a private style reference, from its link (a TikTok video, an Instagram post or reel, or an ad in Meta's Ad Library), for "make one like this". Pass the `reference` it answers to `prepare_ad`. Needs credits or a plan. It never shows the ad: don't describe or copy its words. |
 | `compare_ad_to_page` | Reads the page an ad opens and says whether it keeps what the ad said, with the words it found on each side. Pass the page's address, the ad's text and the words in its picture; ask for what is missing. Uses no credits; an account without credits or a plan gets three in all. It reads the page's text only, so what it did not find may still be there: say so. |
+| `check_image_ad_against_page` | Checks one image ad against the page it opens, reading the ad's picture itself: the offer and price, the product, the main point, who it is for, what the picture shows, the kind of ad and the time of year. Pick it first whenever you can give the ad's picture; `compare_ad_to_page` is for when you have only its words. Pass a saved product (`list_products`, or `add_product` first; sample products don't work), the page's address and the picture, one way: `adId`, `pictureUrl`, or an attachment if your client can pass one on. Ask which side is right before offering a new ad: the page may be the wrong one. Saves the check with the product, where the newest eight are kept. Uses no credits; an account without credits or a plan gets three, shared with `compare_ad_to_page`. |
 | `save_angle` | Saves a marketing angle for a brand, or changes, favourites or archives one (ids from `list_angles`). Without credits or a plan an account keeps three of its own per brand. Ask before archiving. |
 | `save_audience` | Saves an audience for a brand (a name, gender, ages and interests), or changes, favourites or archives one (ids from `list_audiences`). Without credits or a plan an account keeps three per brand. Ask before archiving. |
 | `get_ad` | One finished ad (ids from `get_run_results`): whether it is a favourite, whether the user said it worked, what the user said they don't like about it, its versions and which one is current. |
